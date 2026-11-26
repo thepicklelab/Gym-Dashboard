@@ -18,7 +18,7 @@ from bs4 import BeautifulSoup as bs
 
 import gym_helpers
 
-URL = "https://connect2concepts.com/connect2/?type=circle&key=355de24d-d0e4-4262-ae97-bc0c78b92839&loc_status=false"
+URL = "https://www.connect2mycloud.com/Widgets/Data/locationCount?type=circle&key=355de24d-d0e4-4262-ae97-bc0c78b92839"
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36",
