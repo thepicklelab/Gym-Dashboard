@@ -1,0 +1,24 @@
+name: Debug fetch
+
+on:
+  workflow_dispatch:   # manual only, never runs on a schedule
+
+permissions:
+  contents: write
+
+jobs:
+  debug:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests beautifulsoup4
+      - run: python debug_fetch.py
+      - name: Save debug pages
+        run: |
+          git config user.name "gym-bot"
+          git config user.email "gym-bot@users.noreply.github.com"
+          git add debug_*.html
+          git diff --cached --quiet || (git commit -m "Add debug pages" && git pull --rebase && git push)
