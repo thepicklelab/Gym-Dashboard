@@ -20,12 +20,12 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - name: Match file names
-        run: cp cgym_helpers.py gym_helpers.py
-      - run: python cgym_runner.py
+      - run: python api_runner.py
       - name: Save new data
         run: |
           git config user.name "gym-bot"
           git config user.email "gym-bot@users.noreply.github.com"
-          git add main_data.csv
-          git diff --cached --quiet || (git commit -m "Update gym counts" && git push)
+          for f in main_data.csv api_sample.json; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
+          git diff --cached --quiet || (git commit -m "Update gym counts" && git pull --rebase && git push)
